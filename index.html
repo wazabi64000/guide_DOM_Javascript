@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Le DOM pour les vrais débutants – Le guide complet et magique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #ff6b6b; --secondary: #4ecdc4; --accent: #f7d794; --dark: #2f3542; --fun: "Comic Neue", cursive;
+  }
+  body {
+    margin: 0; padding: 20px;
+    background: linear-gradient(135deg, #ffdede, #d0f4ff);
+    font-family: 'Inter', sans-serif; color: var(--dark); line-height: 1.7;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+  header { text-align: center; padding: 40px 0; }
+  .logo { font-size: 100px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+  h1 { font-family: var(--fun); font-size: 3rem; color: var(--primary); margin: 10px 0; }
+
+  .section {
+    background: white; padding: 35px; margin: 30px 0; border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); position: relative; overflow: hidden;
+  }
+  .section::before {
+    content: ""; position: absolute; top: -60px; left: -60px;
+    width: 180px; height: 180px; background: var(--accent); border-radius: 50%; opacity: 0.3;
+  }
+  h2 { font-family: var(--fun); font-size: 2.4rem; color: var(--primary); margin-top: 0; }
+
+  .analogy { background: #e0f7fa; padding: 20px; border-radius: 15px; border-left: 8px solid var(--secondary); margin: 20px 0; }
+  pre { background: #2d3436; color: #74b9ff; padding: 20px; border-radius: 15px; font-family: monospace; overflow-x: auto; }
+  .try { background: #fff3cd; padding: 25px; border-radius: 15px; border: 4px dashed #f39c12; text-align: center; margin: 25px 0; }
+  .exercice { background: #f8f9fa; padding: 25px; border-radius: 15px; border: 3px solid var(--secondary); margin: 25px 0; }
+  .solution { display: none; background: #2d3436; color: #ff6b6b; padding: 20px; border-radius: 15px; margin-top: 15px; }
+  button.reveal { background: var(--secondary); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-size: 1.1rem; }
+  button.reveal:hover { background: #2fb8ac; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">DOM</div>
+  <h1>Le DOM expliqué aux enfants (et aux grands enfants)</h1>
+  <p style="font-size:1.5rem;">Le guide le plus doux et complet du monde</p>
+</header>
+
+<div class="section">
+  <h2>1. C’est quoi le DOM ? (analogie Lego)</h2>
+  <div class="analogy">
+    Ta page HTML = une maison en Lego<br>
+    Le <strong>DOM</strong> = cette maison, mais vivante dans l’ordinateur !<br>
+    JavaScript peut dire : « Hey, la pièce rouge, deviens verte ! » ou « Ajoute une nouvelle fenêtre ! »
+  </div>
+  <div class="try">
+    Appuie sur <strong>F12</strong> → onglet Console → tape :<br>
+    <pre>document.body.style.background = "#e6fff9"</pre>
+    La page devient turquoise ! Tu viens de parler au DOM !
+  </div>
+</div>
+
+<div class="section">
+  <h2>2. Les 3 façons de trouver un élément (les sélecteurs)</h2>
+  <pre>
+// 1. Par ID (le plus rapide)
+document.getElementById("mon-id")
+
+// 2. Par classe ou balise (le plus utilisé)
+document.querySelector("p")        // premier &lt;p&gt;
+document.querySelector(".ma-classe")
+document.querySelector("#mon-id")
+
+// 3. Tous les éléments qui correspondent
+document.querySelectorAll("p")     // tous les &lt;p&gt;
+document.querySelectorAll(".boite")
+  </pre>
+  <div class="try">
+    Teste dans la console :<br>
+    <pre>document.querySelector("h2").style.color = "purple"</pre>
+    Tous les titres deviennent violets !
+  </div>
+</div>
+
+<div class="section">
+  <h2>3. Changer le texte et le style</h2>
+  <pre>
+const titre = document.querySelector("h2");
+titre.textContent = "Je suis trop fort(e) !";   // texte simple
+titre.innerHTML   = "&lt;em&gt;En italique !&lt;/em&gt;"; // avec du HTML
+titre.style.color = "hotpink";
+titre.style.fontSize = "4rem";
+  </pre>
+</div>
+
+<div class="section">
+  <h2>4. Changer les classes (costumes)</h2>
+  <pre>
+const boite = document.querySelector("body");
+boite.classList.add("dark");     // ajoute une classe
+boite.classList.remove("dark");  // enlève
+boite.classList.toggle("dark");  // allume/éteint
+  </pre>
+  <button onclick="document.body.classList.toggle('dark')" style="padding:15px 30px; font-size:1.5rem; background:#ff6b6b; color:white; border:none; border-radius:20px; cursor:pointer;">
+    Mode nuit/jour
+  </button>
+  <style>
+    body.dark { background: #1a1a2e !important; color: #ddd; }
+    body.dark .section { background: #16213e; }
+  </style>
+</div>
+
+<div class="section">
+  <h2>5. Créer un élément comme un magicien</h2>
+  <pre>
+const p = document.createElement("p");
+p.textContent = "Je suis né par magie !";
+p.style.color = "purple";
+p.style.fontSize = "2rem";
+document.body.appendChild(p);
+  </pre>
+  <button onclick="let p=document.createElement('p'); p.textContent='Tadaaa !'; p.style.cssText='font-size:3rem;color:purple;text-align:center;'; document.body.appendChild(p);"
+    style="padding:15px 30px; font-size:1.5rem; background:#feca57; border:none; border-radius:20px; cursor:pointer;">
+    Fais apparaître un message !
+  </button>
+</div>
+
+<!-- EXERCICES PRATIQUES -->
+<div class="section">
+  <h2>Exercices pratiques (fais-les toi-même !)</h2>
+
+  <div class="exercice">
+    <strong>Exercice 1 :</strong> Change le titre de la page (balise &lt;title&gt;)<br>
+    <em>Indice : document.title = "..."</em>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">Voir la correction</button>
+    <pre class="solution">document.title = "Je suis un ninja du DOM !"</pre>
+  </div>
+
+  <div class="exercice">
+    <strong>Exercice 2 :</strong> Trouve le premier paragraphe et mets-le en rouge<br>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">Voir la correction</button>
+    <pre class="solution">document.querySelector("p").style.color = "red";</pre>
+  </div>
+
+  <div class="exercice">
+    <strong>Exercice 3 :</strong> Crée un bouton qui ajoute un cœur à chaque clic<br>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">Voir la correction</button>
+    <pre class="solution">
+const btn = document.createElement("button");
+btn.textContent = "Ajouter un cœur";
+btn.onclick = () => {
+  const coeur = document.createElement("span");
+  coeur.textContent = "&#x2665;";
+  coeur.style.fontSize = "3rem";
+  document.body.appendChild(coeur);
+};
+document.body.appendChild(btn);
+    </pre>
+  </div>
+</div>
+
+<!-- LES MINI-JEUX FINAUX -->
+<div class="section">
+  <h2>Les 3 mini-jeux pour devenir un ninja !</h2>
+
+  <!-- Jeu 1 -->
+  <div class="try">
+    <h3>Jeu 1 – Bouton arc-en-ciel</h3>
+    <button id="jeu1" style="padding:25px 50px; font-size:2rem; border-radius:20px; cursor:pointer;">Clique-moi !</button>
+    <br><br>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">
+      Voir le code
+    </button>
+    <pre class="solution">
+const couleurs = ["#ff6b6b","#feca57","#ff9ff3","#54a0ff","#48dbfb","#1dd1a1"];
+let i = 0;
+document.getElementById("jeu1").addEventListener("click", function() {
+  this.style.backgroundColor = couleurs[i % couleurs.length];
+  this.style.color = "white";
+  this.textContent = "Encore !";
+  i++;
+});
+    </pre>
+  </div>
+
+  <!-- Jeu 2 -->
+  <div class="try">
+    <h3>Jeu 2 – Compteur de clics</h3>
+    <button id="jeu2" style="padding:40px 80px; font-size:2.5rem; background:#ff6b6b; color:white; border-radius:30px;">
+      0 clic
+    </button>
+    <br><br>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">
+      Voir le code
+    </button>
+    <pre class="solution">
+let count = 0;
+document.getElementById("jeu2").addEventListener("click", () => {
+  count++;
+  document.getElementById("jeu2").textContent = count + " clic" + (count>1?"s":"") + " !";
+  if (count === 15) alert("15 clics ! Champion !");
+});
+    </pre>
+  </div>
+
+  <!-- Jeu 3 -->
+  <div class="try">
+    <h3>Jeu 3 – Fais disparaître les cœurs</h3>
+    <div style="font-size:6rem; display:flex; gap:30px; flex-wrap:wrap; justify-content:center;">
+      <span class="coeur">&#x2665;</span><span class="coeur">&#x2665;</span><span class="coeur">&#x2665;</span><span class="coeur">&#x2665;</span><span class="coeur">&#x2665;</span>
+    </div>
+    <br>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">
+      Voir le code
+    </button>
+    <pre class="solution">
+document.querySelectorAll(".coeur").forEach(c => {
+  c.addEventListener("click", () => {
+    c.style.transform = "scale(0) rotate(360deg)";
+    c.style.opacity = "0";
+    c.style.transition = "all 0.8s";
+    setTimeout(() => c.remove(), 900);
+  });
+});
+    </pre>
+  </div>
+</div>
+
+<div class="section" style="text-align:center; background:linear-gradient(45deg,#ff9ff3,#54a0ff); color:white; padding:60px; border-radius:30px; font-size:1.8rem;">
+  Félicitations petit sorcier du web !<br><br>
+  Tu sais maintenant :<br>
+  • Trouver n’importe quel élément<br>
+  • Changer le texte, les couleurs, les classes<br>
+  • Créer des éléments qui n’existaient pas<br>
+  • Faire réagir la page aux clics<br><br>
+  Continue à jouer, à casser, à inventer…<br>
+  C’est comme ça qu’on devient un vrai développeur !
+</div>
+
+</div>
+
+<!-- SCRIPTS DES JEUX (cachés pour les élèves) -->
+<script>
+// Jeu 1
+const couleurs = ["#ff6b6b","#feca57","#ff9ff3","#54a0ff","#48dbfb","#1dd1a1"];
+let i = 0;
+document.getElementById("jeu1").addEventListener("click", function() {
+  this.style.backgroundColor = couleurs[i % couleurs.length];
+  this.style.color = "white";
+  this.textContent = "Encore !";
+  i++;
+});
+
+// Jeu 2
+let count = 0;
+document.getElementById("jeu2").addEventListener("click", () => {
+  count++;
+  document.getElementById("jeu2").textContent = count + " clic" + (count>1?"s":"") + " !";
+  if (count === 15) alert("15 clics ! Champion !");
+});
+
+// Jeu 3
+document.querySelectorAll(".coeur").forEach(c => {
+  c.addEventListener("click", () => {
+    c.style.transform = "scale(0) rotate(360deg)";
+    c.style.opacity = "0";
+    c.style.transition = "all 0.8s";
+    setTimeout(() => c.remove(), 900);
+  });
+});
+</script>
+</body>
+</html>
